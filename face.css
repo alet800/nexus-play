@@ -1,0 +1,222 @@
+/* ══════════════════════════════════════════════════════════════
+   NEXUS PLAY — Gerbang verifikasi wajah admin (file tambahan)
+   Semua selector diawali #faceGate / .fg- supaya tidak menyentuh
+   gaya yang sudah ada. Memakai variabel warna dari style.css.
+   ══════════════════════════════════════════════════════════════ */
+
+#faceGate {
+  --fg: #7c98ff;            /* biru HUD (selaras --indigo situs) */
+  --fg-hi: #b9c8ff;
+  --fg-glow: rgba(124,152,255,.55);
+  width: min(920px, 95vw);
+  max-height: 94svh;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(124,152,255,.35);
+  background: #070914;
+  box-shadow: 0 0 0 1px rgba(124,152,255,.08), 0 40px 90px -20px rgba(0,0,0,.9), 0 0 90px -10px rgba(124,152,255,.28);
+  cursor: auto;
+}
+#faceGate::backdrop { background: rgba(3,4,12,.88); backdrop-filter: blur(14px) saturate(.8); }
+#faceGate[data-s="ok"]   { --fg: #72d9a8; --fg-hi: #c4f5de; --fg-glow: rgba(114,217,168,.6);  border-color: rgba(114,217,168,.5); }
+#faceGate[data-s="fail"],
+#faceGate[data-s="locked"],
+#faceGate[data-s="error"] { --fg: #f28b82; --fg-hi: #ffd0cc; --fg-glow: rgba(242,139,130,.55); border-color: rgba(242,139,130,.5); }
+#faceGate[data-s="scan"],
+#faceGate[data-s="verify"] { --fg: #e8c46a; --fg-hi: #f6e4ac; --fg-glow: rgba(232,196,106,.55); border-color: rgba(232,196,106,.45); }
+#faceGate button { cursor: pointer; }
+
+.fg-shell { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(250px, 1fr); }
+
+/* ── Panggung kamera ─────────────────────────────────────────── */
+.fg-stage {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 420px; max-height: 80svh;
+  background: #03050d;
+}
+.fg-video {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; transform: scaleX(-1);
+  filter: saturate(.55) contrast(1.12) brightness(.92) hue-rotate(-8deg);
+  opacity: 0; transition: opacity .8s ease .3s;
+}
+.fg-stage.fg-live .fg-video { opacity: 1; }
+.fg-fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 4; pointer-events: none; }
+
+/* Lapisan warna & tekstur di atas video */
+.fg-tint { position: absolute; inset: 0; z-index: 1; pointer-events: none; mix-blend-mode: color;
+  background: linear-gradient(160deg, rgba(60,80,200,.5), rgba(10,14,40,.2) 60%, rgba(232,196,106,.18)); }
+.fg-lines { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .55;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.28) 0 1px, transparent 1px 3px); }
+.fg-dots { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(circle, rgba(185,200,255,.5) 0.8px, transparent 1.2px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, transparent 30%, #000 100%);
+          mask-image: radial-gradient(ellipse 60% 60% at 50% 50%, transparent 30%, #000 100%); }
+.fg-vig { position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse 70% 75% at 50% 50%, transparent 40%, rgba(3,5,13,.82) 100%); }
+
+/* Pembuka: layar menyala dari garis tengah */
+.fg-stage { clip-path: inset(49.5% 0 49.5% 0); }
+#faceGate[open] .fg-stage { animation: fgPower .9s cubic-bezier(.2,.8,.2,1) .15s forwards; }
+@keyframes fgPower { 0% { clip-path: inset(49.5% 0 49.5% 0); } 45% { clip-path: inset(49.5% 0 49.5% 0); } 100% { clip-path: inset(0); } }
+
+/* Siku bingkai */
+.fg-corner { position: absolute; z-index: 5; width: 34px; height: 34px; pointer-events: none;
+  border: 0 solid var(--fg); filter: drop-shadow(0 0 6px var(--fg-glow)); transition: border-color .4s; }
+.fg-corner.tl { top: 14px; left: 14px;  border-width: 2px 0 0 2px; }
+.fg-corner.tr { top: 14px; right: 14px; border-width: 2px 2px 0 0; }
+.fg-corner.bl { bottom: 14px; left: 14px;  border-width: 0 0 2px 2px; }
+.fg-corner.br { bottom: 14px; right: 14px; border-width: 0 2px 2px 0; }
+.fg-stage.fg-live .fg-corner { animation: fgCorner 3.2s ease-in-out infinite; }
+@keyframes fgCorner { 50% { opacity: .45; scale: .94; } }
+
+/* Cincin pemandu di tengah */
+.fg-ring { position: absolute; z-index: 3; left: 50%; top: 50%; height: 84%; width: auto; aspect-ratio: 3 / 4; translate: -50% -50%;
+  pointer-events: none; color: var(--fg); transition: color .4s, opacity .5s, scale .6s var(--ease, ease); opacity: .85; }
+.fg-ring svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 8px var(--fg-glow)); }
+.fg-ring .r1 { animation: fgFlow1 22s linear infinite; }
+.fg-ring .r2 { animation: fgFlow2 14s linear infinite reverse; }
+.fg-ring .r3 { animation: fgFlow3 6s linear infinite; }
+#faceGate[data-s="scan"] .fg-ring .r3,
+#faceGate[data-s="verify"] .fg-ring .r3 { animation-duration: 1.1s; }
+#faceGate[data-s="scan"] .fg-ring,
+#faceGate[data-s="verify"] .fg-ring { scale: 1.03; }
+#faceGate[data-s="ok"] .fg-ring { scale: .96; }
+@keyframes fgFlow1 { to { stroke-dashoffset: -220; } }
+@keyframes fgFlow2 { to { stroke-dashoffset: -272; } }
+@keyframes fgFlow3 { to { stroke-dashoffset: -235; } }
+.fg-ring .arc { stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+/* Sapuan pemindai */
+.fg-beam { position: absolute; z-index: 3; left: 0; right: 0; top: 0; height: 90px; pointer-events: none; opacity: 0;
+  background: linear-gradient(180deg, transparent, var(--fg-glow) 85%, var(--fg-hi) 99%, transparent 100%);
+  mix-blend-mode: screen; }
+.fg-stage.fg-live .fg-beam { opacity: .55; animation: fgBeam 4.6s cubic-bezier(.45,.05,.55,.95) infinite; }
+#faceGate[data-s="scan"] .fg-beam,
+#faceGate[data-s="verify"] .fg-beam { opacity: .95; animation-duration: 1.25s; }
+#faceGate[data-s="ok"] .fg-beam,
+#faceGate[data-s="fail"] .fg-beam,
+#faceGate[data-s="locked"] .fg-beam,
+#faceGate[data-s="error"] .fg-beam { animation: none; opacity: 0; }
+@keyframes fgBeam { 0%, 100% { top: -90px; } 50% { top: calc(100% - 14px); } }
+
+/* Pesan di atas panggung */
+.fg-msg { position: absolute; z-index: 6; left: 0; right: 0; bottom: 20px; width: fit-content; max-width: 90%; margin: 0 auto;
+  padding: 9px 18px; text-align: center; font-weight: 700; font-size: .92rem; letter-spacing: .01em; color: var(--fg-hi);
+  background: rgba(5,7,18,.72); border: 1px solid rgba(124,152,255,.5);
+  border-color: color-mix(in srgb, var(--fg) 55%, transparent);
+  border-radius: 99px; backdrop-filter: blur(6px); transition: color .3s, border-color .3s; }
+
+/* Hasil: kilatan, gelombang, centang */
+.fg-flash { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: 0; background: var(--fg); mix-blend-mode: screen; }
+.fg-pulse { position: absolute; z-index: 7; left: 50%; top: 50%; width: 30%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  border: 2px solid var(--fg); opacity: 0; pointer-events: none; }
+.fg-result { position: absolute; z-index: 8; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(3,5,13,.78) 0, rgba(3,5,13,.5) 34%, transparent 66%); }
+.fg-result svg { width: 92px; height: 92px; overflow: visible; filter: drop-shadow(0 0 14px var(--fg-glow)); }
+.fg-result svg path, .fg-result svg circle { fill: none; stroke: var(--fg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fg-result svg .chk, .fg-result svg .crs { stroke-dasharray: 80; stroke-dashoffset: 80; }
+.fg-result b { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(1.05rem, 2.6vw, 1.5rem); letter-spacing: -.01em; color: var(--fg-hi); text-shadow: 0 0 18px var(--fg-glow); }
+.fg-result .crs { display: none; }
+#faceGate[data-s="ok"] .fg-flash { animation: fgFlash .9s ease-out; }
+#faceGate[data-s="ok"] .fg-pulse { animation: fgPulse 1.1s cubic-bezier(.2,.7,.2,1); }
+#faceGate[data-s="ok"] .fg-result { opacity: 1; transition: opacity .3s .1s; }
+#faceGate[data-s="ok"] .fg-result .chk { animation: fgDraw .55s ease-out .2s forwards; }
+#faceGate[data-s="ok"] .fg-result b,
+#faceGate[data-s="fail"] .fg-result b { animation: fgGlitch .7s steps(1, end) both; }
+#faceGate[data-s="fail"] .fg-flash,
+#faceGate[data-s="locked"] .fg-flash { animation: fgFlash .7s ease-out; }
+#faceGate[data-s="fail"] .fg-result,
+#faceGate[data-s="locked"] .fg-result { opacity: 1; transition: opacity .25s; }
+#faceGate[data-s="fail"] .fg-result .chk,
+#faceGate[data-s="locked"] .fg-result .chk { display: none; }
+#faceGate[data-s="fail"] .fg-result .crs,
+#faceGate[data-s="locked"] .fg-result .crs { display: block; animation: fgDraw .4s ease-out .1s forwards; }
+#faceGate[data-s="fail"] .fg-stage,
+#faceGate[data-s="locked"] .fg-stage { filter: saturate(.8); }
+@keyframes fgFlash { 0% { opacity: .55; } 100% { opacity: 0; } }
+@keyframes fgPulse { 0% { opacity: .9; scale: .3; } 100% { opacity: 0; scale: 3.2; } }
+@keyframes fgDraw { to { stroke-dashoffset: 0; } }
+@keyframes fgGlitch {
+  0% { transform: translate(-4px, 1px); clip-path: inset(0 0 55% 0); }
+  14% { transform: translate(5px, -1px); clip-path: inset(45% 0 0 0); }
+  28% { transform: translate(-2px, 0); clip-path: inset(0); }
+  42% { transform: translate(3px, 1px); clip-path: inset(20% 0 30% 0); }
+  56% { transform: none; clip-path: inset(0); }
+  100% { transform: none; clip-path: inset(0); }
+}
+
+/* Kondisi galat / belum siap: panggung diredam */
+.fg-off { position: absolute; z-index: 6; inset: 0; display: none; place-content: center; justify-items: center; gap: 10px; padding: 28px; text-align: center; background: rgba(4,6,16,.78); }
+.fg-off b { font-family: 'Unbounded', sans-serif; font-size: 1rem; color: var(--fg-hi); }
+.fg-off p { max-width: 38ch; color: var(--tx-2, #c8c4b0); font-size: .92rem; line-height: 1.55; }
+.fg-off code { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: .85rem; padding: 2px 8px; border-radius: 4px; color: var(--fg-hi); background: rgba(124,152,255,.14); border: 1px solid rgba(124,152,255,.3); }
+#faceGate[data-s="error"] .fg-off { display: grid; }
+#faceGate[data-s="error"] .fg-ring,
+#faceGate[data-s="error"] .fg-msg { display: none; }
+
+/* ── Panel samping ───────────────────────────────────────────── */
+.fg-side { display: flex; flex-direction: column; gap: 14px; padding: clamp(18px, 2.6vw, 26px); min-width: 0;
+  background: linear-gradient(180deg, rgba(14,18,40,.9), rgba(8,10,24,.95)); border-left: 1px solid rgba(124,152,255,.18); }
+.fg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.fg-head h3 { margin: 0; font-size: 1.05rem; line-height: 1.15; }
+.fg-head p { margin: 6px 0 0; font-size: .85rem; color: var(--tx-2, #c8c4b0); line-height: 1.5; }
+.fg-x { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1px solid rgba(240,236,224,.18); color: var(--tx-2, #c8c4b0); display: grid; place-items: center; transition: border-color .25s, color .25s, rotate .35s; }
+.fg-x:hover { border-color: var(--fg); color: var(--fg-hi); rotate: 90deg; }
+
+.fg-steps { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.fg-steps li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: center; font-size: .88rem; color: var(--tx-dim, #7a7870); transition: color .3s; }
+.fg-steps li i { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(240,236,224,.22); display: grid; place-items: center; font-style: normal; font-size: .7rem; transition: border-color .3s, background .3s, color .3s; }
+.fg-steps li.on { color: var(--tx, #f0ece0); }
+.fg-steps li.on i { border-color: var(--fg); color: var(--fg-hi); box-shadow: 0 0 12px -2px var(--fg-glow); }
+.fg-steps li.done { color: var(--tx-2, #c8c4b0); }
+.fg-steps li.done i { border-color: #72d9a8; background: rgba(114,217,168,.18); color: #72d9a8; }
+
+.fg-log { flex: 1; min-height: 110px; max-height: 190px; margin: 0; padding: 12px 14px; list-style: none; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 3px;
+  border: 1px solid rgba(124,152,255,.16); border-radius: 6px; background: rgba(3,5,13,.7);
+  font: .74rem/1.5 ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; color: #8f9bd0; }
+.fg-log li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; animation: fgLine .35s ease-out both; }
+.fg-log li::before { content: '> '; color: var(--fg); }
+.fg-log li.ok { color: #72d9a8; }
+.fg-log li.bad { color: #f28b82; }
+.fg-log li.hot { color: #e8c46a; }
+@keyframes fgLine { from { opacity: 0; translate: -8px 0; } }
+
+.fg-act { display: flex; gap: 10px; flex-wrap: wrap; }
+.fg-act .btn[hidden] { display: none; }
+.fg-tip { margin: 0; font-size: .78rem; color: var(--tx-dim, #7a7870); line-height: 1.5; }
+
+/* ── Layar kecil / HP: gerbang memenuhi area yang terlihat ──── */
+@media (max-width: 760px) {
+  #faceGate {
+    inset: auto; margin: 0; left: var(--fg-vx, 0px); top: var(--fg-vy, 0px);
+    width: var(--fg-vw, 100vw); height: var(--fg-vh, 100svh); max-width: none; max-height: none;
+    border-radius: 0; border-width: 0; overflow-y: auto;
+  }
+  .fg-shell { grid-template-columns: 1fr; min-height: 100%; grid-template-rows: auto 1fr; }
+  .fg-stage { min-height: 0; height: calc(var(--fg-vh, 100svh) * .6); max-height: none; }
+  .fg-side { border-left: 0; border-top: 1px solid rgba(124,152,255,.18); padding: 14px 18px calc(16px + env(safe-area-inset-bottom, 0px)); gap: 10px; }
+  .fg-head p { display: none; }
+  .fg-steps { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 6px; }
+  .fg-steps li { grid-template-columns: 22px auto; font-size: .76rem; gap: 6px; line-height: 1.25; }
+  .fg-log { min-height: 0; max-height: 64px; flex: none; padding: 8px 12px; }
+  .fg-log li:not(:nth-last-child(-n+3)) { display: none; }
+  .fg-tip { display: none; }
+  .fg-act .btn { flex: 1 1 auto; justify-content: center; padding: 12px 18px; }
+  .fg-msg { bottom: 14px; font-size: .86rem; }
+}
+
+/* ── Hormati preferensi kurangi gerakan ──────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  #faceGate[open] .fg-stage { animation: none; clip-path: none; }
+  .fg-stage { clip-path: none; }
+  .fg-ring .r1, .fg-ring .r2, .fg-ring .r3,
+  .fg-stage.fg-live .fg-corner, .fg-stage.fg-live .fg-beam { animation: none; }
+  #faceGate .fg-beam { display: none; }
+  #faceGate[data-s="ok"] .fg-flash, #faceGate[data-s="ok"] .fg-pulse,
+  #faceGate[data-s="ok"] .fg-result b, #faceGate[data-s="fail"] .fg-result b,
+  #faceGate[data-s="fail"] .fg-flash, #faceGate[data-s="locked"] .fg-flash { animation: none; }
+  #faceGate[data-s="ok"] .fg-result .chk, #faceGate[data-s="fail"] .fg-result .crs, #faceGate[data-s="locked"] .fg-result .crs { animation: none; stroke-dashoffset: 0; }
+  .fg-log li { animation: none; }
+}

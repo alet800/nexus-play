@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daftar Game — NEXUS PLAY</title>
+<meta name="description" content="Daftar game yang bisa dimainkan di NEXUS PLAY: GTA, Minecraft, Mortal Kombat, It Takes Two, Spider-Man 2, RDR 2, FC 25 dan lainnya.">
+<meta name="theme-color" content="#0a0c18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="games.css">
+<link rel="stylesheet" href="warp.css">
+<script>try{if(sessionStorage.getItem("warp"))document.documentElement.classList.add("warp-in")}catch(e){}</script>
+</head><body>
+<a class="skip" href="#daftar">Lewati ke daftar game</a>
+<div id="bar"></div>
+
+<header id="nav">
+  <a class="logo disp" href="index.html">NEXUS<i>PLAY</i></a>
+  <nav class="lks" aria-label="Navigasi utama">
+    <a class="lk" href="index.html#sewa">Sewa</a>
+    <a class="lk" href="index.html#unit">Unit</a>
+    <a class="lk on" href="games.html" aria-current="page">Game</a>
+    <a class="lk" href="maps.html">Lokasi</a>
+    <a class="lk" href="index.html#menu">Menu</a>
+    <a class="lk" href="index.html#lacak">Antrean</a>
+  </nav>
+  <a class="pill" href="index.html#pesan">Sewa sekarang</a>
+  <button class="bg2" id="bg2" aria-label="Buka menu" aria-expanded="false"></button>
+</header>
+
+<main>
+<section class="sec gm-hero">
+  <div class="gm-copy">
+    <h1 id="ttl">Mau main apa hari ini?</h1>
+    <p class="gm-lead"><b id="cnt">0</b> game siap dimainkan di PS3, PS4 dan PS5. Pilih judulnya, datang, langsung main.</p>
+    <div class="gm-cta">
+      <a class="btn gd" href="#daftar">Lihat semua game</a>
+      <a class="btn" href="index.html#sewa" data-warp>Cek harga sewa</a>
+    </div>
+  </div>
+  <div class="gm-cols" id="cols" aria-hidden="true"></div>
+</section>
+
+<section class="sec" id="daftar">
+  <h2>Semua judul</h2>
+  <div class="gm-filter" id="flt" role="group" aria-label="Filter kategori"></div>
+  <ul class="gm-grid" id="grid"></ul>
+</section>
+
+<section class="sec gm-end">
+  <h2>Sudah ketemu gamenya?</h2>
+  <p>Pilih unit PS yang cocok, tentukan durasi, dan pesanmu masuk antrean.</p>
+  <a class="btn gd" href="index.html#sewa" data-warp>Sewa sekarang</a>
+</section>
+</main>
+
+<footer>
+  <div class="wm" aria-hidden="true">NEXUS</div>
+  <div class="fl">
+    <span>Rental PS 1–5 · Buka setiap hari 10.00–02.00</span>
+    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">Hubungi via WhatsApp ↗<span class="sr"> (tautan eksternal)</span></a>
+  </div>
+</footer>
+<script src="games.js"></script>
+<script src="warp.js"></script>
+</body></html>

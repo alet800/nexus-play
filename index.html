@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="id" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NEXUS PLAY — Rental PS 1–5, Menu &amp; Antrean Live</title>
+<meta name="description" content="Rental PlayStation 1 sampai 5 dengan diskon 15% untuk sewa di atas 3 jam, menu makanan dan minuman, pantau antrean dan unduh struk.">
+<meta name="theme-color" content="#0a0c18">
+<meta property="og:title" content="NEXUS PLAY — Rental PS 1–5">
+<meta property="og:description" content="Sewa PS1–PS5, pesan makanan dan minuman, pantau antrean langsung.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+
+<!-- Lenis Smooth Scroll -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+
+<!-- GSAP + ScrollTrigger + Flip -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/Flip.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="warp.css">
+<script>try{if(sessionStorage.getItem("warp"))document.documentElement.classList.add("warp-in")}catch(e){}</script>
+</head><body>
+
+<a class="skip" href="#main">Lewati ke konten</a>
+
+<!-- Preloader -->
+<div id="pre" aria-hidden="true">
+  <b id="pc">0</b>
+  <span>NEXUS PLAY</span>
+  <div id="pre-bar"></div>
+</div>
+
+<!-- Layered Atmospheric Backdrop & Silhouettes -->
+<div id="bg-stage" aria-hidden="true">
+  <div class="bg-aurora"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Harmonious PlayStation geometric glyphs (fixed ambient depth) -->
+  <div class="bg-glyphs">
+    <svg class="bg-glyph g-tri" viewBox="0 0 100 100" fill="none">
+      <polygon points="50,14 86,80 14,80" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <polygon points="50,26 76,73 24,73" fill="currentColor" opacity=".06"/>
+    </svg>
+    <svg class="bg-glyph g-cir" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="34" stroke="currentColor" stroke-width="1.6"/>
+      <circle cx="50" cy="50" r="24" fill="currentColor" opacity=".06"/>
+    </svg>
+    <svg class="bg-glyph g-crs" viewBox="0 0 100 100" fill="none">
+      <path d="M26 26L74 74M74 26L26 74" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="50" cy="50" r="38" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 7" opacity=".4"/>
+    </svg>
+    <svg class="bg-glyph g-sqr" viewBox="0 0 100 100" fill="none">
+      <rect x="20" y="20" width="60" height="60" rx="6" stroke="currentColor" stroke-width="1.6"/>
+      <rect x="29" y="29" width="42" height="42" rx="3" fill="currentColor" opacity=".06"/>
+    </svg>
+  </div>
+
+  <!-- Multi-plane Horizon & Gaming Lounge Skyline Silhouette -->
+  <svg class="bg-horizon" viewBox="0 0 1440 360" preserveAspectRatio="none" fill="none">
+    <defs>
+      <linearGradient id="hzBack" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#171d3a" stop-opacity=".68"/>
+        <stop offset="100%" stop-color="#0b0e1e" stop-opacity=".95"/>
+      </linearGradient>
+      <linearGradient id="hzMid" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#141831" stop-opacity=".86"/>
+        <stop offset="55%" stop-color="#1a1f3f" stop-opacity=".78"/>
+        <stop offset="100%" stop-color="#0f1225" stop-opacity=".92"/>
+      </linearGradient>
+      <linearGradient id="hzRim" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#e8c46a" stop-opacity="0"/>
+        <stop offset="28%" stop-color="#e8c46a" stop-opacity=".22"/>
+        <stop offset="68%" stop-color="#7c98ff" stop-opacity=".18"/>
+        <stop offset="100%" stop-color="#e8c46a" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <!-- Far undulating hills / soundwave silhouette -->
+    <path class="hz-l1" d="M0 245 C220 185 380 275 610 218 C820 165 1040 250 1240 198 C1340 172 1400 192 1440 206 L1440 360 L0 360 Z" fill="url(#hzBack)"/>
+    <!-- Mid architectural lounge booths & tower silhouettes -->
+    <path class="hz-l2" d="M0 292 L84 292 L92 256 L160 256 L168 292 L290 292 C350 292 385 258 465 258 C545 258 590 296 675 296 L740 296 L748 232 L788 232 L796 296 L965 296 C1045 296 1110 248 1210 252 C1310 256 1375 288 1440 276 L1440 360 L0 360 Z" fill="url(#hzMid)"/>
+    <!-- Subtle horizon rim highlight -->
+    <path d="M0 245 C220 185 380 275 610 218 C820 165 1040 250 1240 198 C1340 172 1400 192 1440 206" stroke="url(#hzRim)" stroke-width="1.2"/>
+    <!-- Front velvet shadow drape -->
+    <path class="hz-l3" d="M0 326 Q360 294 720 318 T1440 306 L1440 360 L0 360 Z" fill="#090b16" opacity=".88"/>
+  </svg>
+</div>
+
+<!-- Canvas particles -->
+<canvas id="particles" aria-hidden="true"></canvas>
+
+<div id="wipe"></div>
+<div id="cur"><span></span></div>
+<div id="bar"></div>
+<div class="toast" id="ts" role="status" aria-live="polite"></div>
+
+<!-- Animated Order Ready Notification (Top Layer via popover, fallback fixed) -->
+<aside id="readyAlert" class="ra" popover="manual" role="alertdialog" aria-live="assertive" aria-labelledby="raTitle" hidden>
+  <div class="ra-icon" aria-hidden="true">
+    <svg class="ra-sparks" viewBox="0 0 64 64" fill="none">
+      <circle cx="32" cy="8"  r="2" fill="#e8c46a"/>
+      <circle cx="52" cy="16" r="1.8" fill="#72d9a8"/>
+      <circle cx="57" cy="34" r="2" fill="#e8c46a"/>
+      <circle cx="49" cy="51" r="1.8" fill="#72d9a8"/>
+      <circle cx="15" cy="51" r="1.8" fill="#e8c46a"/>
+      <circle cx="8"  cy="34" r="2" fill="#72d9a8"/>
+      <circle cx="13" cy="16" r="1.8" fill="#e8c46a"/>
+    </svg>
+    <svg class="ra-bell" viewBox="0 0 48 48" fill="none">
+      <path class="bell-wave bell-w1" d="M8 19 C5.5 23 5.5 28 8 32" stroke="#72d9a8" stroke-width="2" stroke-linecap="round"/>
+      <path class="bell-wave bell-w2" d="M40 19 C42.5 23 42.5 28 40 32" stroke="#72d9a8" stroke-width="2" stroke-linecap="round"/>
+      <g class="bell-body">
+        <path d="M24 9 C18 9 14 13.8 14 20 V27 L11.5 31.5 C11 32.4 11.7 33.5 12.8 33.5 H35.2 C36.3 33.5 37 32.4 36.5 31.5 L34 27 V20 C34 13.8 30 9 24 9 Z" fill="rgba(232,196,106,.18)" stroke="#e8c46a" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M21 36.5 C21.8 38.5 26.2 38.5 27 36.5" stroke="#72d9a8" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="24" cy="7.5" r="2" fill="#e8c46a"/>
+      </g>
+    </svg>
+  </div>
+  <div class="ra-body">
+    <span class="ra-kicker"><i></i>Pesanan selesai · Siap diambil</span>
+    <b class="ra-title disp" id="raTitle">NX-101</b>
+    <p class="ra-desc" id="raDesc">Pesananmu telah selesai disiapkan.</p>
+    <div class="ra-cta">
+      <button type="button" class="btn gd sm" id="raReceipt">Lihat struk</button>
+      <button type="button" class="btn sm" id="raSound" aria-label="Putar ulang suara">♪ Dengar</button>
+      <button type="button" class="btn sm" id="raClose">Tutup</button>
+    </div>
+  </div>
+  <div class="ra-bar" id="raBar" aria-hidden="true"></div>
+</aside>
+
+<header id="nav">
+  <a class="logo disp" href="#top">NEXUS<i>PLAY</i></a>
+  <nav class="lks" aria-label="Navigasi utama">
+    <a class="lk" href="#sewa">Sewa</a>
+    <a class="lk" href="#unit">Unit</a>
+    <a class="lk" href="games.html">Game</a>
+    <a class="lk" href="maps.html">Lokasi</a>
+    <a class="lk" href="#menu">Menu</a>
+    <a class="lk" href="#pesan">Pesan</a>
+    <a class="lk" href="#lacak">Antrean</a>
+    <a class="lk" href="#faq">Info</a>
+  </nav>
+  <a class="pill" href="#pesan" id="cn" data-tip="Ke ringkasan">Rp0</a>
+  <button class="bg2" id="bg2" aria-label="Buka menu" aria-expanded="false"></button>
+</header>
+
+<main id="main">
+
+<!-- ── HERO ───────────────────────────────────────────────────── -->
+<section class="sec hero" id="top">
+  <!-- Right Visual Composition: Orbit (top-left), DualSense (bottom-left), PS5 Tower (right) — zero overlap -->
+  <div class="hero-visual" aria-hidden="true">
+    <div class="big">
+      <svg viewBox="0 0 600 600" fill="none" stroke="currentColor" stroke-width="1.2">
+        <g><circle cx="300" cy="300" r="280" stroke-width="7" stroke-dasharray="2 12.66"/></g>
+        <g class="rv2"><circle cx="300" cy="300" r="236" stroke-dasharray="120 80 30 80"/></g>
+        <circle cx="300" cy="300" r="190" opacity=".5"/>
+        <g><circle cx="300" cy="300" r="146" stroke-dasharray="3 9"/></g>
+        <path d="M300 6v34M300 560v34M6 300h34M560 300h34" stroke-width="2"/>
+        <text x="300" y="345" text-anchor="middle">1–5</text>
+      </svg>
+    </div>
+
+    <div class="hero-sil hero-stick">
+      <svg viewBox="0 0 240 165" fill="none">
+        <defs>
+          <linearGradient id="silStickBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e264a"/>
+            <stop offset="58%" stop-color="#12162e"/>
+            <stop offset="100%" stop-color="#0b0e1e"/>
+          </linearGradient>
+          <linearGradient id="silStickRim" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#e8c46a" stop-opacity=".55"/>
+            <stop offset="60%" stop-color="#7c98ff" stop-opacity=".28"/>
+            <stop offset="100%" stop-color="#e8c46a" stop-opacity=".12"/>
+          </linearGradient>
+        </defs>
+        <path d="M62 24 C76 18 92 22 100 25 L142 25 C150 22 166 18 180 24 C198 31 211 56 218 102 C222 128 214 148 198 152 C184 155 172 142 164 124 C156 107 147 100 136 100 L106 100 C95 100 86 107 78 124 C70 142 58 155 44 152 C28 148 20 128 24 102 C31 56 44 31 62 24 Z" fill="url(#silStickBody)" stroke="url(#silStickRim)" stroke-width="1.4"/>
+        <path d="M95 29 L147 29 L142 64 L100 64 Z" fill="#0d1022" stroke="rgba(232,196,106,.3)" stroke-width="1"/>
+        <circle cx="96" cy="84" r="11" fill="#0c0f1f" stroke="rgba(232,196,106,.28)" stroke-width="1"/>
+        <circle cx="146" cy="84" r="11" fill="#0c0f1f" stroke="rgba(232,196,106,.28)" stroke-width="1"/>
+        <path d="M61 52 v18 M52 61 h18" stroke="rgba(240,236,224,.22)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="176" cy="52" r="2.2" fill="rgba(232,196,106,.45)"/>
+        <circle cx="184" cy="60" r="2.2" fill="rgba(114,217,168,.45)"/>
+        <circle cx="176" cy="68" r="2.2" fill="rgba(124,152,255,.45)"/>
+        <circle cx="168" cy="60" r="2.2" fill="rgba(242,139,130,.42)"/>
+      </svg>
+    </div>
+
+    <div class="hero-sil hero-ps5">
+      <svg viewBox="0 0 160 390" fill="none">
+        <defs>
+          <linearGradient id="silPs5Body" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e264a"/>
+            <stop offset="55%" stop-color="#12162d"/>
+            <stop offset="100%" stop-color="#0b0e1e"/>
+          </linearGradient>
+          <linearGradient id="silPs5Rim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8c46a" stop-opacity=".55"/>
+            <stop offset="60%" stop-color="#7c98ff" stop-opacity=".26"/>
+            <stop offset="100%" stop-color="#e8c46a" stop-opacity=".08"/>
+          </linearGradient>
+        </defs>
+        <path d="M34 26 C26 132 24 268 37 372 L61 372 C50 266 52 132 58 40 Z" fill="url(#silPs5Body)" stroke="url(#silPs5Rim)" stroke-width="1.2"/>
+        <path d="M56 38 C71 24 94 24 108 38 C104 162 102 276 107 374 L57 374 Z" fill="#0d1022" stroke="rgba(124,152,255,.22)" stroke-width="1"/>
+        <path d="M108 34 C118 130 118 264 105 374 L124 374 C139 256 136 120 120 22 Z" fill="url(#silPs5Body)" stroke="url(#silPs5Rim)" stroke-width="1.2"/>
+        <path d="M55 44 C52 108 52 186 55 254" stroke="#e8c46a" stroke-width="1.6" stroke-linecap="round" opacity=".58"/>
+        <path d="M108 40 C110 108 110 186 107 254" stroke="#7c98ff" stroke-width="1.4" stroke-linecap="round" opacity=".46"/>
+        <ellipse cx="80" cy="378" rx="64" ry="8" fill="#0d1124" stroke="rgba(232,196,106,.28)" stroke-width="1"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="hud" id="hud-widget">
+    <div><span>Jam</span><b id="hc">--:--:--</b></div>
+    <div><span>Antrean</span><b id="hq">0 pesanan</b></div>
+    <div><span>Diskon</span><b>15% di atas 3 jam</b></div>
+    <div><span>Tarif</span><b>Rp5.000–18.000 / jam</b></div>
+  </div>
+
+  <h1 aria-label="Naik level, main sepuasnya.">
+    <span class="ml" aria-hidden="true"><span style="--i:0">Naik level,</span></span>
+    <span class="ml" aria-hidden="true"><span style="--i:1">main</span></span>
+    <span class="ml" aria-hidden="true"><span style="--i:2">sepuasnya.</span></span>
+  </h1>
+
+  <div class="hf">
+    <p>Sewa PlayStation 1 sampai 5, pesan makanan dan minuman, lalu pantau antrean dapur dari layar. Sewa lebih dari 3 jam otomatis diskon 15%.</p>
+    <a class="btn gd mag" href="#sewa" data-tip="Pilih konsol">Mulai sewa</a>
+  </div>
+</section>
+
+<!-- ── SEWA ───────────────────────────────────────────────────── -->
+<section class="sec" id="sewa"><div class="sg">
+  <aside class="pv">
+    <h2 class="rv">Lima generasi,<br>satu tempat.</h2>
+    <div class="pvn" id="pvn" aria-hidden="true">PS5</div>
+    <p id="pvt"></p>
+    <p id="pvg" class="mut"></p>
+    <p id="pvp" class="pr"></p>
+    <!-- Classic DualShock Stick placed cleanly below info text (zero overlap) -->
+    <div class="sec-sil--flow sewa-sil" aria-hidden="true">
+      <svg viewBox="0 0 340 220" fill="none">
+        <defs>
+          <linearGradient id="silSewaBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1b2244"/>
+            <stop offset="100%" stop-color="#0d1022"/>
+          </linearGradient>
+        </defs>
+        <path d="M168 38 C168 16 124 14 96 4" stroke="rgba(232,196,106,.24)" stroke-width="1.3" stroke-dasharray="4 4"/>
+        <circle cx="170" cy="112" r="88" stroke="rgba(232,196,106,.11)" stroke-width="1" stroke-dasharray="3 9"/>
+        <circle cx="170" cy="112" r="64" stroke="rgba(124,152,255,.12)" stroke-width="1"/>
+        <g transform="rotate(-8 170 118)">
+          <path d="M106 64 C122 60 138 68 148 70 L192 70 C202 68 218 60 234 64 C256 70 272 102 276 146 C279 170 266 188 250 188 C235 188 224 170 216 150 C210 134 200 128 188 128 L152 128 C140 128 130 134 124 150 C116 170 105 188 90 188 C74 188 61 170 64 146 C68 102 84 70 106 64 Z" fill="url(#silSewaBody)" stroke="rgba(232,196,106,.34)" stroke-width="1.3"/>
+          <circle cx="140" cy="120" r="13" fill="#0b0e1e" stroke="rgba(232,196,106,.26)" stroke-width="1"/>
+          <circle cx="200" cy="120" r="13" fill="#0b0e1e" stroke="rgba(232,196,106,.26)" stroke-width="1"/>
+          <rect x="159" y="94" width="22" height="10" rx="2" fill="#0b0e1e" stroke="rgba(240,236,224,.18)" stroke-width="1"/>
+          <path d="M104 88 v18 M95 97 h18" stroke="rgba(232,196,106,.34)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="236" cy="89" r="2.4" fill="rgba(114,217,168,.44)"/>
+          <circle cx="244" cy="97" r="2.4" fill="rgba(242,139,130,.42)"/>
+          <circle cx="236" cy="105" r="2.4" fill="rgba(124,152,255,.44)"/>
+          <circle cx="228" cy="97" r="2.4" fill="rgba(232,196,106,.44)"/>
+        </g>
+      </svg>
+    </div>
+  </aside>
+  <div>
+    <ul class="lad" id="lad"></ul>
+    <div class="dur rv">
+      <div class="lbl">
+        <span style="margin:0;color:inherit;font-size:inherit">Durasi sewa</span>
+        <div class="hp-lbl-r">
+          <span class="hp-wtag" id="hpWarnTag" hidden>Lewat jam tutup 02.00</span>
+          <span class="hp-badge" id="hpBadge">Hemat 15% ≥ 4 jam</span>
+          <b id="hv"></b>
+        </div>
+      </div>
+
+      <!-- Animated Hour Picker: Chrono Dial + Tiered Hour Matrix -->
+      <div class="hp-wrap" id="hpWrap">
+        <div class="hp-dial-col">
+          <div class="hp-gauge" id="hpDialHit" role="slider" aria-label="Dial durasi sewa" aria-valuemin="0" aria-valuemax="12" aria-valuenow="2" tabindex="0" data-tip="Klik/putar dial">
+            <svg class="hp-ring" viewBox="0 0 140 140" aria-hidden="true">
+              <defs>
+                <linearGradient id="hpArcGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#f2d88a"/>
+                  <stop offset="100%" stop-color="#b8942a"/>
+                </linearGradient>
+                <linearGradient id="hpArcGreen" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#72d9a8"/>
+                  <stop offset="100%" stop-color="#e8c46a"/>
+                </linearGradient>
+                <linearGradient id="hpArcWarn" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff9f59"/>
+                  <stop offset="100%" stop-color="#f28b82"/>
+                </linearGradient>
+              </defs>
+              <!-- Rotating outer chronograph bezel -->
+              <circle class="hp-orbit" id="hpOrbit" cx="70" cy="70" r="64" />
+              <!-- 12 clock ticks populated/highlighted cleanly -->
+              <g class="hp-ticks" id="hpTicks">
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(30 70 70)" data-tick="1"/>
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(60 70 70)" data-tick="2"/>
+                <line x1="70" y1="11" x2="70" y2="17" transform="rotate(90 70 70)" data-tick="3"/>
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(120 70 70)" data-tick="4" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(150 70 70)" data-tick="5" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="17" transform="rotate(180 70 70)" data-tick="6" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(210 70 70)" data-tick="7" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(240 70 70)" data-tick="8" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="17" transform="rotate(270 70 70)" data-tick="9" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(300 70 70)" data-tick="10" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="16" transform="rotate(330 70 70)" data-tick="11" class="disc-tick"/>
+                <line x1="70" y1="11" x2="70" y2="18" transform="rotate(360 70 70)" data-tick="12" class="disc-tick"/>
+              </g>
+              <!-- Background track (r=52 => circumference 326.726) -->
+              <circle class="hp-ring-bg" cx="70" cy="70" r="52" />
+              <!-- Subtle discount zone guide arc from 120deg to 360deg (2/3 of circle = 217.817) -->
+              <circle class="hp-ring-zone" cx="70" cy="70" r="52" />
+              <!-- Expanding pulse ring when unlocking 15% discount -->
+              <circle class="hp-pulse-ring" id="hpPulse" cx="70" cy="70" r="52" />
+              <!-- Active progress arc -->
+              <circle class="hp-ring-fill" id="hpFill" cx="70" cy="70" r="52" />
+              <!-- Orbiting comet dot at tip of progress arc -->
+              <g class="hp-orb-g" id="hpOrb">
+                <circle class="hp-orb-glow" cx="70" cy="18" r="7" />
+                <circle class="hp-orb-dot" cx="70" cy="18" r="3.6" />
+              </g>
+            </svg>
+            <div class="hp-gauge-center">
+              <div class="hp-gauge-val-wrap"><span class="hp-gauge-val" id="hpVal">2</span></div>
+              <div class="hp-gauge-unit" id="hpUnit">jam</div>
+            </div>
+          </div>
+
+          <div class="hp-step">
+            <button type="button" class="hp-step-btn" id="hpDec" aria-label="Kurangi 1 jam">−</button>
+            <span class="hp-step-cap">1 jam</span>
+            <button type="button" class="hp-step-btn" id="hpInc" aria-label="Tambah 1 jam">+</button>
+          </div>
+        </div>
+
+        <div class="hp-grid-col" id="hpPills" role="radiogroup" aria-label="Pilih durasi sewa">
+          <div class="hp-top">
+            <button type="button" class="hp-zero" data-hr="0" role="radio" aria-checked="false">
+              <span class="hp-zdot"></span>Tanpa sewa <em>(0)</em>
+            </button>
+            <span class="hp-tier-lbl">Standar 1–3 jam</span>
+          </div>
+
+          <div class="hp-row hp-row-std">
+            <button type="button" class="hp-pill" data-hr="1" role="radio" aria-checked="false"><b>1</b><span>jam</span></button>
+            <button type="button" class="hp-pill on" data-hr="2" role="radio" aria-checked="true"><b>2</b><span>jam</span></button>
+            <button type="button" class="hp-pill" data-hr="3" role="radio" aria-checked="false"><b>3</b><span>jam</span></button>
+          </div>
+
+          <div class="hp-div">
+            <span>Diskon 15% · mulai 4 jam</span>
+          </div>
+
+          <div class="hp-row hp-row-disc">
+            <button type="button" class="hp-pill hp-disc" data-hr="4" role="radio" aria-checked="false"><b>4</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="5" role="radio" aria-checked="false"><b>5</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="6" role="radio" aria-checked="false"><b>6</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="7" role="radio" aria-checked="false"><b>7</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="8" role="radio" aria-checked="false"><b>8</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="9" role="radio" aria-checked="false"><b>9</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="10" role="radio" aria-checked="false"><b>10</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="11" role="radio" aria-checked="false"><b>11</b><span>jam</span><em>−15%</em></button>
+            <button type="button" class="hp-pill hp-disc" data-hr="12" role="radio" aria-checked="false"><b>12</b><span>jam</span><em>−15%</em></button>
+          </div>
+        </div>
+
+        <!-- Animated Opening-Hours Warning Bar -->
+        <div class="hp-warn" id="hpWarn" role="alert" hidden>
+          <span class="hp-warn-ico" aria-hidden="true">!</span>
+          <span class="hp-warn-msg" id="hpWarnMsg"></span>
+          <button type="button" class="hp-warn-fix" id="hpClamp" hidden></button>
+        </div>
+      </div>
+
+      <!-- Hidden range kept for compatibility -->
+      <input type="range" id="rng" min="0" max="12" value="2" hidden>
+      <p id="mnote" aria-live="polite"></p>
+      <div class="sth"><span>Tempat duduk</span><b id="stv"></b></div>
+      <div class="sts" id="sts" role="group" aria-label="Pilih tempat duduk"></div>
+      <div class="prl">
+        <div class="rw"><span>Harga normal</span><b id="pb"></b></div>
+        <div class="rw dc"><span>Diskon 15%</span><b id="pd"></b></div>
+        <div class="rw tot"><span>Total sewa</span><b id="pr2"></b></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ── UNIT ───────────────────────────────────────────────────── -->
+<section class="sec" id="unit">
+  <!-- Lounge Screen & PlayStation Symbol Constellation (top-right harmonic anchor) -->
+  <div class="sec-sil sec-sil--unit" aria-hidden="true">
+    <svg viewBox="0 0 460 250" fill="none">
+      <defs>
+        <linearGradient id="silUnitScr" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#192042"/>
+          <stop offset="100%" stop-color="#0d1022"/>
+        </linearGradient>
+      </defs>
+      <!-- Widescreen Lounge Monitor Silhouette -->
+      <rect x="130" y="34" width="276" height="148" rx="10" fill="url(#silUnitScr)" stroke="rgba(232,196,106,.24)" stroke-width="1.2"/>
+      <rect x="142" y="46" width="252" height="124" rx="5" fill="#0b0e1e" stroke="rgba(124,152,255,.16)" stroke-width="1"/>
+      <path d="M268 182 v24 M222 206 h92" stroke="rgba(232,196,106,.26)" stroke-width="2" stroke-linecap="round"/>
+      <!-- PlayStation Symbols inside screen & orbiting softly -->
+      <polygon points="205,82 225,118 185,118" stroke="rgba(114,217,168,.42)" stroke-width="1.8" stroke-linejoin="round"/>
+      <circle cx="250" cy="100" r="18" stroke="rgba(242,139,130,.38)" stroke-width="1.8"/>
+      <path d="M282 86 L310 114 M310 86 L282 114" stroke="rgba(124,152,255,.42)" stroke-width="2" stroke-linecap="round"/>
+      <rect x="328" y="84" width="32" height="32" rx="3" stroke="rgba(232,196,106,.45)" stroke-width="1.8"/>
+      <!-- Subtle orbital wave arc -->
+      <path d="M60 198 C150 236 330 232 436 164" stroke="rgba(232,196,106,.14)" stroke-width="1" stroke-dasharray="4 6"/>
+    </svg>
+  </div>
+  <h2 class="rv">Siapa yang lagi main.</h2>
+  <p class="sub rv" style="--d:.1s">Pantau unit yang kosong dan yang sedang dipakai. Status diperbarui admin langsung, lengkap dengan sisa waktu.</p>
+  <div class="ul rv" id="ulg" aria-live="polite"></div>
+  <div class="uh" id="uh" aria-live="polite"></div>
+  <div class="utabs" role="group" aria-label="Pilih halaman">
+    <button class="on" data-ut="l">Halaman 1 · Kiri</button>
+    <button data-ut="r">Halaman 2 · Kanan</button>
+  </div>
+  <div class="uw rv">
+    <div class="up on" id="upl"><h3>Sisi kiri</h3><p class="mut">PS4 ×5 · PS5 ×3 · 8 unit</p><div class="ug" id="ugl"></div></div>
+    <div class="up" id="upr"><h3>Sisi kanan</h3><p class="mut">PS1 ×1 · PS2 ×4 · PS3 ×3 · 8 unit</p><div class="ug" id="ugr"></div></div>
+  </div>
+</section>
+
+<!-- ── MENU ───────────────────────────────────────────────────── -->
+<section class="sec" id="menu">
+  <!-- Gaming Headset & Chill Lounge Silhouette (top-right subtle anchor) -->
+  <div class="sec-sil sec-sil--menu" aria-hidden="true">
+    <svg viewBox="0 0 380 230" fill="none">
+      <defs>
+        <linearGradient id="silMenuBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1a2142"/>
+          <stop offset="100%" stop-color="#0d1122"/>
+        </linearGradient>
+      </defs>
+      <!-- Acoustic Soundwave Rings -->
+      <circle cx="240" cy="116" r="96" stroke="rgba(232,196,106,.11)" stroke-width="1" stroke-dasharray="3 8"/>
+      <circle cx="240" cy="116" r="68" stroke="rgba(114,217,168,.12)" stroke-width="1"/>
+      <!-- Gaming Headset Silhouette -->
+      <path d="M174 128 C174 72 204 42 240 42 C276 42 306 72 306 128" stroke="url(#silMenuBody)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M174 128 C174 72 204 42 240 42 C276 42 306 72 306 128" stroke="rgba(232,196,106,.28)" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Earcups -->
+      <rect x="158" y="108" width="26" height="52" rx="12" fill="url(#silMenuBody)" stroke="rgba(232,196,106,.3)" stroke-width="1.2"/>
+      <rect x="296" y="108" width="26" height="52" rx="12" fill="url(#silMenuBody)" stroke="rgba(232,196,106,.3)" stroke-width="1.2"/>
+      <!-- Sleek Boom Mic -->
+      <path d="M170 154 C172 184 198 190 226 184" stroke="rgba(232,196,106,.36)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="228" cy="184" r="3.5" fill="rgba(114,217,168,.45)"/>
+      <!-- Minimalist Refreshment Cup Silhouette beside headset -->
+      <g opacity=".78">
+        <path d="M84 96 L116 96 L111 164 C110 170 106 172 100 172 C94 172 90 170 89 164 Z" fill="url(#silMenuBody)" stroke="rgba(114,217,168,.26)" stroke-width="1.2"/>
+        <path d="M100 96 L108 66 L120 62" stroke="rgba(232,196,106,.34)" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M88 80 Q93 70 88 60 M100 76 Q105 66 100 56" stroke="rgba(240,236,224,.15)" stroke-width="1.2" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <h2 class="rv" style="--x:-40px;--y:0px">Isi ulang tenaga.</h2>
+  <p class="sub rv" style="--d:.1s">Klik makanan di rak untuk membesarkan pilihanmu, dan buka kulkas 3D untuk mengambil minuman dingin.</p>
+  <div class="mc mc-showcase">
+    <!-- RAK MAKANAN (Food Rack) -->
+    <div class="menu-col menu-col--food">
+      <div class="menu-col-head">
+        <div class="menu-col-title">
+          <span class="menu-kicker"><i></i>Display Hangat · 3 Rak</span>
+          <h3>Rak Makanan</h3>
+        </div>
+        <button type="button" class="rack-reset" id="foodRackReset" hidden>Tampilkan semua</button>
+      </div>
+
+      <div class="food-rack rv" id="foodRack" data-focused="">
+        <div class="rack-frame" aria-hidden="true">
+          <span class="rack-rail rack-rail--l"></span>
+          <span class="rack-rail rack-rail--r"></span>
+          <span class="rack-led"></span>
+        </div>
+        <div class="rack-topbar">
+          <span class="rack-status" id="foodRackStatus">Pilih menu untuk memperbesar</span>
+          <span class="rack-badge">FRESH KITCHEN</span>
+        </div>
+        <ul id="gfood" class="food-rack-grid" aria-label="Rak makanan"></ul>
+        <div class="rack-base" aria-hidden="true">
+          <span class="rack-foot"></span>
+          <span class="rack-foot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3D KULKAS MINUMAN (3D Interactive Chiller) -->
+    <div class="menu-col menu-col--drink">
+      <div class="menu-col-head">
+        <div class="menu-col-title">
+          <span class="menu-kicker menu-kicker--ice"><i></i>Chiller 3D · 3°C</span>
+          <h3>Kulkas Minuman</h3>
+        </div>
+        <button type="button" class="fridge-toggle" id="fridgeToggle" aria-expanded="false" aria-controls="fridgeDoor" data-tip="Buka / tutup kulkas">
+          <span class="ft-dot" aria-hidden="true"></span>
+          <span id="fridgeToggleLbl">Buka Kulkas</span>
+        </button>
+      </div>
+
+      <div class="fridge-stage rv" id="fridgeStage">
+        <div class="fridge-floor-glow" aria-hidden="true"></div>
+        <div class="fridge-3d" id="fridge3d" data-open="false">
+          <!-- Back & side 3D cabinet depth -->
+          <div class="fridge-side fridge-side--l" aria-hidden="true"></div>
+          <div class="fridge-side fridge-side--r" aria-hidden="true"></div>
+          <div class="fridge-top-cap" aria-hidden="true"></div>
+
+          <!-- Top illuminated chiller canopy -->
+          <div class="fridge-canopy">
+            <div class="fridge-brand">
+              <span class="fb-dot" aria-hidden="true"></span>
+              <span class="fb-name disp">NEXUS COOL</span>
+            </div>
+            <div class="fridge-temp" aria-label="Suhu kulkas 3 derajat Celsius">
+              <span class="ft-val">03°C</span>
+              <span class="ft-state" id="fridgeStateTxt">TERTUTUP</span>
+            </div>
+          </div>
+
+          <!-- Illuminated fridge interior with glass shelves -->
+          <div class="fridge-interior" id="fridgeInterior">
+            <div class="fridge-led fridge-led--l" aria-hidden="true"></div>
+            <div class="fridge-led fridge-led--r" aria-hidden="true"></div>
+            <div class="fridge-back-frost" aria-hidden="true"></div>
+            <ul id="gdrink" class="fridge-shelves" aria-label="Minuman di dalam kulkas"></ul>
+          </div>
+
+          <!-- Cold mist / smoke canvas layer (billows out when door opens) -->
+          <canvas class="fridge-smoke" id="fridgeSmoke" aria-hidden="true"></canvas>
+
+          <!-- Bottom compressor grille -->
+          <div class="fridge-vent" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span>
+          </div>
+
+          <!-- Interactive 3D Solid Smart-Chiller Door -->
+          <div class="fridge-door" id="fridgeDoor" role="button" tabindex="0" aria-label="Pintu kulkas pintar 3D, klik untuk membuka atau menutup" aria-expanded="false">
+            <div class="fridge-door-front">
+              <!-- Embedded Smart OLED Screen -->
+              <div class="door-screen" id="fridgeScreen">
+                <div class="ds-scanline" aria-hidden="true"></div>
+                <div class="ds-top">
+                  <span class="ds-os"><i aria-hidden="true"></i>CRYO-OS v4.2</span>
+                  <span class="ds-lock" id="doorScreenLock">SEAL LOCKED</span>
+                </div>
+                <div class="ds-main">
+                  <div class="ds-temp-wrap">
+                    <span class="ds-temp disp" id="doorScreenTemp">03.0°C</span>
+                    <span class="ds-sub" id="doorScreenPick">00 DIPILIH · READY</span>
+                  </div>
+                  <div class="ds-bars" id="doorScreenBars" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+                <div class="ds-foot">
+                  <span>6 COLD SLOTS</span>
+                  <span class="ds-cta" id="fridgePrompt">[ KETUK UNTUK BUKA ]</span>
+                </div>
+              </div>
+
+              <!-- Recessed Electrochromic Cryo-Window -->
+              <div class="fridge-glass">
+                <div class="fridge-frost-edge" aria-hidden="true"></div>
+                <div class="fridge-condensation" aria-hidden="true"></div>
+                <div class="fridge-glare" aria-hidden="true"></div>
+                <div class="fridge-peek-hud" aria-hidden="true">
+                  <span>CHILLER BAY</span>
+                  <span>▼</span>
+                </div>
+              </div>
+
+              <!-- Bottom Armored Cryo-Plate -->
+              <div class="fridge-door-armor" aria-hidden="true">
+                <span class="fda-line"></span>
+                <span class="fda-tag">NEXUS // CRYO-CHAMBER</span>
+                <span class="fda-line"></span>
+              </div>
+
+              <!-- 3D Protruding Cyber Handle -->
+              <div class="fridge-handle" aria-hidden="true">
+                <span class="fh-glow"></span>
+              </div>
+            </div>
+            <!-- 3D Extruded Solid Door Thickness Walls -->
+            <div class="fridge-door-edge" aria-hidden="true"><span class="fde-led"></span></div>
+            <div class="fridge-door-top" aria-hidden="true"></div>
+            <div class="fridge-door-bottom" aria-hidden="true"></div>
+            <div class="fridge-door-back" aria-hidden="true">
+              <div class="fdb-gasket"></div>
+              <div class="fdb-inner-glass"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PESAN ──────────────────────────────────────────────────── -->
+<section class="sec" id="pesan"><div class="ps">
+  <div>
+    <h2 class="rv">Cek, lalu pesan.</h2>
+    <p class="sub rv" style="--d:.1s">Pastikan sewa dan menu sudah sesuai. Kamu akan diminta konfirmasi sebelum pesanan masuk antrean.</p>
+    <div class="nx" id="nx" aria-hidden="true">NX-101</div>
+    <p class="mut nxl">Nomor pesanan berikutnya</p>
+    <!-- Ergonomic Next-Gen Pad Silhouette cleanly below NX-101 -->
+    <div class="sec-sil--flow pesan-sil" aria-hidden="true">
+      <svg viewBox="0 0 340 220" fill="none">
+        <defs>
+          <linearGradient id="silPesanBody" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1b2244"/>
+            <stop offset="100%" stop-color="#0c0f20"/>
+          </linearGradient>
+        </defs>
+        <circle cx="170" cy="112" r="88" stroke="rgba(232,196,106,.14)" stroke-width="1" stroke-dasharray="16 8 4 8"/>
+        <g transform="rotate(6 170 116)">
+          <path d="M110 60 C124 54 140 58 148 61 L192 61 C200 58 216 54 230 60 C248 67 261 92 268 138 C272 164 264 184 248 188 C234 191 222 178 214 160 C206 143 197 136 186 136 L154 136 C143 136 134 143 126 160 C118 178 106 191 92 188 C76 184 68 164 72 138 C79 92 92 67 110 60 Z" fill="url(#silPesanBody)" stroke="rgba(232,196,106,.32)" stroke-width="1.3"/>
+          <path d="M143 65 L197 65 L192 100 L148 100 Z" fill="#0b0e1e" stroke="rgba(232,196,106,.26)" stroke-width="1"/>
+          <circle cx="144" cy="120" r="11" fill="#0b0e1e" stroke="rgba(124,152,255,.26)" stroke-width="1"/>
+          <circle cx="196" cy="120" r="11" fill="#0b0e1e" stroke="rgba(124,152,255,.26)" stroke-width="1"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="tk2 rv" style="--x:50px;--y:0px">
+    <div class="tkh"><h3>Pesananmu</h3><span class="live">Terminal aktif</span></div>
+    <ol class="stp" aria-label="Kelengkapan pesanan">
+      <li id="s1">01 Sewa</li>
+      <li id="s2">02 Menu</li>
+      <li id="s3">03 Nama</li>
+    </ol>
+    <div id="sum"></div>
+    <label for="nm">Nama pemesan</label>
+    <input id="nm" maxlength="24" autocomplete="off" placeholder="Contoh: Andi" aria-describedby="er">
+    <p id="er" role="alert"></p>
+    <div class="rw tot"><span>Total</span><b id="tt"></b></div>
+    <button class="btn gd mag" id="go" style="width:100%;margin-top:14px">Pesan sekarang</button>
+  </div>
+</div></section>
+
+<!-- ── LACAK ──────────────────────────────────────────────────── -->
+<section class="sec" id="lacak">
+  <!-- Live Radar Signal & Console Beacon Silhouette (top-right harmonic anchor) -->
+  <div class="sec-sil sec-sil--lacak" aria-hidden="true">
+    <svg viewBox="0 0 380 210" fill="none">
+      <defs>
+        <linearGradient id="silLacakBody" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#192040"/>
+          <stop offset="100%" stop-color="#0d1022"/>
+        </linearGradient>
+      </defs>
+      <!-- Concentric Radar Beacon Arcs -->
+      <circle cx="268" cy="106" r="88" stroke="rgba(114,217,168,.16)" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="268" cy="106" r="60" stroke="rgba(232,196,106,.2)" stroke-width="1"/>
+      <circle cx="268" cy="106" r="34" stroke="rgba(114,217,168,.24)" stroke-width="1"/>
+      <!-- Sleek Horizontal Console Silhouette -->
+      <path d="M56 122 L206 106 L220 120 L70 136 Z" fill="url(#silLacakBody)" stroke="rgba(232,196,106,.26)" stroke-width="1.2"/>
+      <path d="M72 136 L222 120 L226 132 L76 148 Z" fill="#0d1122" stroke="rgba(124,152,255,.18)" stroke-width="1"/>
+      <line x1="94" y1="126" x2="188" y2="116" stroke="rgba(114,217,168,.42)" stroke-width="1.4" stroke-linecap="round"/>
+      <!-- Floating PlayStation Ping Glyph -->
+      <circle cx="268" cy="106" r="5" fill="rgba(114,217,168,.55)"/>
+    </svg>
+  </div>
+  <h2 class="rv">Pantau antrean dapur.</h2>
+  <p class="sub rv" style="--d:.1s">Status dan estimasi diperbarui otomatis. Mode demo: 1 menit estimasi berjalan 6 detik. Struk muncul saat pesananmu selesai.</p>
+  <div style="margin-top:var(--gap)" id="mine"></div>
+  <div class="qh-row">
+    <h3 class="qh">Antrean saat ini</h3>
+    <button type="button" class="snd-btn on" id="sndToggle" aria-pressed="true" data-tip="Aktifkan/bisukan suara notifikasi">
+      <span class="snd-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="sndLbl">Suara notifikasi aktif</span>
+    </button>
+  </div>
+  <ul class="qs" id="board"></ul>
+</section>
+
+<!-- ── FAQ ────────────────────────────────────────────────────── -->
+<section class="sec" id="faq"><div class="fq">
+  <div>
+    <h2 class="rv">Yang sering ditanyakan.</h2>
+    <!-- Champion Trophy Crest Silhouette cleanly below FAQ heading -->
+    <div class="sec-sil--flow faq-sil" aria-hidden="true">
+      <svg viewBox="0 0 320 230" fill="none">
+        <defs>
+          <linearGradient id="silFaqBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1d2448"/>
+            <stop offset="100%" stop-color="#0d1022"/>
+          </linearGradient>
+        </defs>
+        <circle cx="160" cy="115" r="88" stroke="rgba(232,196,106,.13)" stroke-width="1" stroke-dasharray="2 8"/>
+        <path d="M118 46 L202 46 L194 106 C191 128 177 142 160 144 C143 142 129 128 126 106 Z" fill="url(#silFaqBody)" stroke="rgba(232,196,106,.32)" stroke-width="1.3"/>
+        <path d="M118 58 C94 58 86 82 96 98 C102 108 116 110 127 104" stroke="rgba(232,196,106,.28)" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M202 58 C226 58 234 82 224 98 C218 108 204 110 193 104" stroke="rgba(232,196,106,.28)" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M154 144 L150 178 L170 178 L166 144 Z" fill="url(#silFaqBody)" stroke="rgba(232,196,106,.26)" stroke-width="1"/>
+        <path d="M128 178 L192 178 L198 194 L122 194 Z" fill="#0d1124" stroke="rgba(232,196,106,.32)" stroke-width="1.2"/>
+        <polygon points="160,72 174,98 146,98" stroke="rgba(232,196,106,.4)" stroke-width="1.3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="rv" style="--d:.1s">
+    <details><summary>Kapan diskon berlaku?</summary><p>Diskon 15% otomatis untuk sewa lebih dari 3 jam, mulai 4 jam, di semua konsol PS1 sampai PS5.</p></details>
+    <details><summary>Berapa lama menunggu pesanan?</summary><p>Estimasi tampil di halaman antrean dan berkurang otomatis. Waktunya bergantung pada jumlah dan jenis menu.</p></details>
+    <details><summary>Bagaimana mendapat struk?</summary><p>Struk muncul otomatis saat pesanan selesai dan bisa diunduh sebagai gambar PNG.</p></details>
+    <details><summary>Jam buka?</summary><p>Setiap hari pukul 10.00 sampai 02.00.</p></details>
+  </div>
+</div></section>
+
+</main>
+
+<footer>
+  <div class="wm" aria-hidden="true">NEXUS</div>
+  <div class="fl">
+    <span>Rental PS 1–5 · Buka setiap hari 10.00–02.00</span>
+    <a href="games.html">Daftar game</a>
+    <a href="maps.html">Lokasi</a>
+    <a href="https://wa.me/" target="_blank" rel="noopener noreferrer">Hubungi via WhatsApp ↗<span class="sr"> (tautan eksternal)</span></a>
+  </div>
+</footer>
+
+<button id="up" aria-label="Kembali ke atas" data-tip="Ke atas">↑</button>
+
+<!-- Dialogs -->
+<dialog id="cf" aria-labelledby="cft" data-lenis-prevent>
+  <h3 id="cft">Konfirmasi pesanan</h3>
+  <p class="mut" style="margin:0 0 12px">Pesanan akan masuk antrean dan tidak bisa diubah.</p>
+  <div id="cfs"></div>
+  <div class="cta" style="margin-top:20px">
+    <button class="btn gd sm" id="ok">Ya, pesan</button>
+    <button class="btn sm" id="no">Batal</button>
+  </div>
+</dialog>
+
+<dialog id="lg" aria-labelledby="lgt" data-lenis-prevent>
+  <h3 id="lgt">Masuk admin</h3>
+  <label for="ac" style="margin-top:14px">Kode admin</label>
+  <input id="ac" type="password" autocomplete="off" aria-describedby="ae">
+  <p id="ae" role="alert"></p>
+  <div class="cta"><button class="btn gd sm" id="lgo">Masuk</button><button class="btn sm" id="lgx">Batal</button></div>
+</dialog>
+
+<dialog id="ad" aria-labelledby="adt" data-lenis-prevent>
+  <div class="th">
+    <h3 id="adt">Mode admin</h3><span></span>
+    <button class="btn sm" id="alo">Keluar admin</button>
+    <button class="btn sm" id="acl">Tutup</button>
+  </div>
+  <div class="atb2" role="group" aria-label="Bagian admin">
+    <button class="on" data-at="o">Pesanan</button>
+    <button data-at="u">Unit PS</button>
+    <button data-at="m">Menu</button>
+  </div>
+  <div class="ap" data-ap="o">
+    <div class="ast" id="ast"></div>
+    <label class="tg2"><input type="checkbox" id="atg" checked> Antrean otomatis (demo)</label>
+    <p class="mut" style="margin:8px 0 18px">Ubah status atau estimasi di tabel untuk mengatur antrean secara manual. Mode otomatis akan mati sendiri.</p>
+    <div class="tw"><table><thead><tr><th>No</th><th>Pelanggan</th><th>Pesanan</th><th>Total</th><th>Jam</th><th>Status</th><th>Estimasi (mnt)</th></tr></thead><tbody id="atb"></tbody></table></div>
+  </div>
+  <div class="ap" data-ap="u" hidden>
+    <p class="mut" style="margin:20px 0 14px">Klik unit untuk memilihnya, lalu atur waktu atau statusnya di panel bawah. Unit yang baru dipesan pelanggan dikunci sampai waktu sewanya habis.</p>
+    <label class="tg2" for="adur">Durasi saat ditandai dipakai <input type="number" id="adur" min="0.5" max="12" step="0.5" value="1"> jam</label>
+    <div class="uw"><div class="up on"><h3>Sisi kiri</h3><div class="ug" id="agl"></div></div><div class="up on"><h3>Sisi kanan</h3><div class="ug" id="agr"></div></div></div>
+    <div class="ctl" id="ctl" aria-live="polite"></div>
+  </div>
+  <div class="ap" data-ap="m" hidden>
+    <p class="mut" style="margin:20px 0 0">Matikan saklar untuk menandai menu habis. Menu yang habis tidak bisa dipesan.</p>
+    <div class="uw"><div class="up on"><h3>Makanan</h3><ul class="av" id="avf"></ul></div><div class="up on"><h3>Minuman</h3><ul class="av" id="avd"></ul></div></div>
+  </div>
+</dialog>
+
+<dialog id="rc" aria-label="Struk pesanan" data-lenis-prevent>
+  <div class="rbox">
+    <div class="paper" id="paper"></div>
+    <div class="cta">
+      <button class="btn gd sm" id="dl">Unduh struk</button>
+      <button class="btn sm" id="rcp">Salin no. pesanan</button>
+      <button class="btn sm" id="cl">Tutup</button>
+    </div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+<script src="anim.js"></script>
+<script src="face.js"></script>
+<script src="warp.js"></script>
+</body></html>

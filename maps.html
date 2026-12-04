@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id" data-theme="dark"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lokasi — NEXUS PLAY Bontang</title>
+<meta name="description" content="Lokasi rental PS NEXUS PLAY di Bontang, Kalimantan Timur. Lihat peta, jam buka, dan rute ke tempat kami.">
+<meta name="theme-color" content="#0a0c18">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="maps.css">
+<link rel="stylesheet" href="warp.css">
+<script>try{if(sessionStorage.getItem("warp"))document.documentElement.classList.add("warp-in")}catch(e){}</script>
+</head><body>
+<a class="skip" href="#peta">Lewati ke peta</a>
+<div id="bar"></div>
+
+<header id="nav">
+  <a class="logo disp" href="index.html">NEXUS<i>PLAY</i></a>
+  <nav class="lks" aria-label="Navigasi utama">
+    <a class="lk" href="index.html#sewa">Sewa</a>
+    <a class="lk" href="index.html#unit">Unit</a>
+    <a class="lk" href="games.html">Game</a>
+    <a class="lk on" href="maps.html" aria-current="page">Lokasi</a>
+    <a class="lk" href="index.html#menu">Menu</a>
+    <a class="lk" href="index.html#lacak">Antrean</a>
+  </nav>
+  <a class="pill" href="index.html#pesan">Sewa sekarang</a>
+  <button class="bg2" id="bg2" aria-label="Buka menu" aria-expanded="false"></button>
+</header>
+
+<main>
+<section class="sec mp-hero">
+  <h1 id="ttl">Temukan kami di Bontang</h1>
+  <p class="mp-lead">Datang langsung ke tempat kami, pilih unit PS, dan main bareng teman.</p>
+</section>
+
+<section class="sec mp-wrap" id="peta">
+  <div class="mp-frame" id="frame">
+    <iframe title="Peta lokasi NEXUS PLAY di Bontang" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+      src="https://maps.google.com/maps?q=Bontang%2C%20Kalimantan%20Timur&amp;z=14&amp;output=embed"></iframe>
+    <i class="mp-c tl"></i><i class="mp-c tr"></i><i class="mp-c bl"></i><i class="mp-c br"></i>
+    <span class="mp-chip">LOKASI // BONTANG, KALTIM</span>
+  </div>
+
+  <aside class="mp-info">
+    <!-- CONTOH ALAMAT: ganti dengan alamat asli rental Anda -->
+    <div class="mp-card"><h3>Alamat</h3><p>Jl. Jenderal Sudirman No. 12<br>Bontang Baru, Kota Bontang<br>Kalimantan Timur</p></div>
+    <div class="mp-card"><h3>Jam buka</h3><p>Setiap hari, 10.00–02.00 WITA</p></div>
+    <div class="mp-card"><h3>Kontak</h3><p><a href="https://wa.me/" target="_blank" rel="noopener noreferrer">Chat WhatsApp ↗<span class="sr"> (tautan eksternal)</span></a></p></div>
+    <div class="mp-card"><h3>Parkir</h3><p>Tersedia untuk motor dan mobil di depan tempat.</p></div>
+    <div class="mp-act">
+      <a class="btn gd" href="https://www.google.com/maps/dir/?api=1&amp;destination=Bontang%2C%20Kalimantan%20Timur" target="_blank" rel="noopener noreferrer">Petunjuk arah ↗<span class="sr"> (tautan eksternal)</span></a>
+      <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Bontang%2C%20Kalimantan%20Timur" target="_blank" rel="noopener noreferrer">Buka di Google Maps ↗<span class="sr"> (tautan eksternal)</span></a>
+    </div>
+  </aside>
+</section>
+
+<section class="sec mp-end">
+  <h2>Sudah tahu mau main apa?</h2>
+  <a class="btn gd" href="games.html" data-warp>Lihat daftar game</a>
+</section>
+</main>
+
+<footer>
+  <div class="wm" aria-hidden="true">NEXUS</div>
+  <div class="fl">
+    <span>Rental PS 1–5 · Buka setiap hari 10.00–02.00</span>
+    <a href="games.html">Daftar game</a>
+  </div>
+</footer>
+<script src="maps.js"></script>
+<script src="warp.js"></script>
+</body></html>

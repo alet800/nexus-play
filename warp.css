@@ -1,0 +1,32 @@
+/* NEXUS PLAY — Transisi teleport antar-halaman & antar-bagian. Dipakai index.html dan games.html */
+#warp { --w: #7c98ff; --g: #e8c46a; --r: clamp(110px, 22vmin, 160px); position: fixed; inset: 0; z-index: 99999; visibility: hidden; pointer-events: none; overflow: hidden; }
+#warp.on { visibility: visible; pointer-events: all; }
+.wp-slats { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(10, 1fr); }
+.wp-slats i { display: block; transform: scaleY(0); background: linear-gradient(180deg, #05060f, #0b0f26 55%, #05060f); box-shadow: inset -1px 0 0 rgba(124,152,255,.38), inset 1px 0 0 rgba(124,152,255,.12); }
+.wp-fx { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; mix-blend-mode: screen; }
+.wp-scan { position: absolute; left: 0; right: 0; top: -4%; height: 90px; opacity: 0; margin-top: -90px;
+  background: linear-gradient(180deg, transparent, rgba(124,152,255,.5) 85%, #dfe6ff 99%, transparent); mix-blend-mode: screen; }
+.wp-pulse { position: absolute; left: 50%; top: 50%; width: var(--r); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 2px solid var(--g); opacity: 0; box-shadow: 0 0 40px rgba(232,196,106,.5), inset 0 0 40px rgba(232,196,106,.35); }
+.wp-hud { position: absolute; inset: 0; visibility: hidden; opacity: 0; color: #dfe6ff; text-align: center; }
+.wp-hud s { position: absolute; width: 34px; height: 34px; border: 0 solid var(--w); filter: drop-shadow(0 0 6px rgba(124,152,255,.7)); }
+.wp-hud s:nth-of-type(1) { top: 22px; left: 22px; border-width: 2px 0 0 2px; }
+.wp-hud s:nth-of-type(2) { top: 22px; right: 22px; border-width: 2px 2px 0 0; }
+.wp-hud s:nth-of-type(3) { bottom: 22px; left: 22px; border-width: 0 0 2px 2px; }
+.wp-hud s:nth-of-type(4) { bottom: 22px; right: 22px; border-width: 0 2px 2px 0; }
+.wp-ring { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: var(--r); aspect-ratio: 1; isolation: isolate; }
+.wp-ring::before { content: ''; position: absolute; inset: -70%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, rgba(124,152,255,.38), rgba(124,152,255,.12) 38%, transparent 66%); }
+.wp-txt { position: absolute; left: 0; right: 0; top: calc(50% + var(--r) / 2 + 26px); display: grid; justify-items: center; gap: 10px; padding: 0 16px; }
+.wp-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 8px rgba(124,152,255,.7)); }
+.wp-ring circle { fill: none; stroke-linecap: round; }
+.wp-ring .a { stroke: var(--w); stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; transform: rotate(-90deg); transform-origin: 50% 50%; }
+.wp-ring .c { stroke: var(--g); stroke-width: 1.2; stroke-dasharray: 3 7; opacity: .7; transform-origin: 50% 50%; animation: wpSpin 3s linear infinite; }
+.wp-pct { position: absolute; inset: 0; display: grid; place-items: center; font: 700 clamp(.9rem, 2.6vmin, 1.15rem) ui-monospace, Menlo, Consolas, monospace; letter-spacing: .06em; }
+.wp-lbl { font-family: 'Unbounded', sans-serif; font-weight: 800; font-size: clamp(1.1rem, 3.4vw, 1.9rem); letter-spacing: .04em; text-shadow: 0 0 22px rgba(124,152,255,.8); min-height: 1.2em; }
+.wp-sub { font: .74rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .22em; color: var(--g); opacity: .85; }
+@keyframes wpSpin { to { transform: rotate(360deg); } }
+
+/* Tirai gelap saat tiba di halaman baru (sebelum warp.js siap) — tidak ada kilatan halaman */
+html.warp-in::before { content: ''; position: fixed; inset: 0; z-index: 99990; background: #04050d; animation: wpVeil .01s 4s forwards; }
+html.warp-in #pre { display: none; }
+@keyframes wpVeil { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { #warp { display: none; } html.warp-in::before { display: none; } }

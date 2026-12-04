@@ -1,0 +1,42 @@
+/* NEXUS PLAY — Halaman daftar game. Semua selector diawali .gm- ; memakai token dari style.css */
+.gm-hero { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: var(--gap); align-items: center; min-height: 100svh; padding-top: 120px; }
+.gm-copy h1 { font-size: clamp(2.6rem, 6.4vw, 5.8rem); }
+.gm-copy h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.gm-copy h1 .w > i { display: inline-block; font-style: normal; }
+.gm-lead { margin-top: 26px; max-width: 44ch; color: var(--tx-2); }
+.gm-lead b { font: 800 1.1em 'Unbounded'; color: var(--gold); }
+.gm-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+
+.gm-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; height: min(86svh, 780px); overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
+.gm-col { display: grid; gap: 14px; align-content: start; }
+.gm-col:nth-child(2) { margin-top: -90px; }
+.gm-col img, .gm-card img { width: 100%; height: auto; aspect-ratio: 3/4; object-fit: cover; display: block; border-radius: 10px; background: var(--bg-3); }
+
+.gm-filter { display: flex; flex-wrap: wrap; gap: 10px; margin: 30px 0 40px; }
+.gm-filter button { padding: 9px 20px; border: 1px solid var(--ln); border-radius: 99px; font-weight: 700; font-size: .9rem; color: var(--tx-2); transition: color .25s, border-color .25s, background .25s; }
+.gm-filter button:hover { border-color: var(--ln-gold); color: var(--tx); }
+.gm-filter button[aria-pressed="true"] { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+
+.gm-grid { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 22px; }
+.gm-card { position: relative; border-radius: 10px; overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px var(--ln); transition: box-shadow .4s var(--ease), translate .4s var(--ease); }
+.gm-card:hover, .gm-card:focus-within { translate: 0 -6px; box-shadow: 0 0 0 1px var(--gc, #e8c46a), 0 18px 50px -14px var(--gc, #e8c46a); }
+.gm-card img { transition: scale .8s var(--ease); }
+.gm-card:hover img { scale: 1.07; }
+.gm-card a { position: absolute; inset: 0; z-index: 5; }
+.gm-card::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent 45%, rgba(5,6,14,.94)); }
+.gm-info { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 16px; }
+.gm-info h3 { font-size: .95rem; line-height: 1.2; }
+.gm-info p { margin-top: 6px; font-size: .8rem; color: var(--tx-2); line-height: 1.4; }
+.gm-tag { position: absolute; z-index: 4; top: 12px; left: 12px; display: inline-block; padding: 5px 12px; border-radius: 99px; font: 800 .72rem/1.2 'Manrope', sans-serif; letter-spacing: .01em; color: #0a0c18; background: var(--gc, #e8c46a); box-shadow: 0 2px 10px rgba(0,0,0,.45); }
+.gm-card[hidden] { display: none; }
+
+.gm-end { text-align: center; display: grid; justify-items: center; gap: 20px; }
+.gm-end p { color: var(--tx-2); max-width: 46ch; }
+
+@media (max-width: 860px) {
+  .gm-hero { grid-template-columns: 1fr; min-height: 0; padding-top: 110px; }
+  .gm-cols { height: 52svh; }
+  .gm-col:nth-child(2) { margin-top: -50px; }
+}
+@media (prefers-reduced-motion: reduce) { .gm-card, .gm-card img { transition: none; } }
